@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Adela</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Gaegu', cursive;
+      background: linear-gradient(135deg, #fff2f5, #fff7e8);
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* OPEN BUTTON */
+    .open-btn {
+      position: fixed;
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff7f7;
+      border: 2px dashed #e58b99;
+      border-radius: 40px;
+      padding: 10px 50px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: #d87383;
+      cursor: pointer;
+      z-index: 100;
+    }
+
+    /* ENVELOPE */
+    .envelope {
+      width: 320px;
+      height: 210px;
+      background: #f7c3b5;
+      border-radius: 12px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 0.8s;
+      z-index: 10;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      border-left: 160px solid transparent;
+      border-right: 160px solid transparent;
+      border-top: 110px solid #efa58f;
+    }
+
+    .to-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.6rem;
+      color: #8c4d3d;
+      z-index: 2;
+    }
+
+    /* SCENE */
+    .scene {
+      display: none;
+      padding-top: 120px;
+    }
+
+    /* LETTER */
+    .paper {
+      background: #fff8ee;
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 5;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #c96f7d;
+    }
+
+    p {
+      font-size: 1.4rem;
+      line-height: 1.6;
+      color: #4d3f39;
+    }
+
+    /* DOG STICKERS (NOW ABOVE CARD) */
+    .dog {
+      position: fixed;
+      width: 160px;
+      z-index: 20;
+      animation: float 3s ease-in-out infinite;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2));
+    }
+
+    .dog1 { top: 120px; left: 40px; }
+    .dog2 { top: 120px; right: 40px; animation-delay: .5s; }
+    .dog3 { bottom: 40px; left: 50px; animation-delay: 1s; }
+    .dog4 { bottom: 40px; right: 50px; animation-delay: 1.5s; }
+
+    /* FLOAT ANIMATION */
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* FADE IN */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* CONFETTI */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      animation: fall 3s linear forwards;
+      z-index: 200;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 600px) {
+      .dog { width: 90px; }
+
+      h1 { font-size: 2.2rem; }
+      p { font-size: 1.1rem; }
+
+      .dog1 { left: 10px; }
+      .dog2 { right: 10px; }
+      .dog3 { left: 10px; }
+      .dog4 { right: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <button class="open-btn" onclick="openCard()">open</button>
+
+  <div class="envelope" id="envelope">
+    <div class="to-text">to: Adela</div>
+  </div>
+
+  <div class="scene" id="scene">
+
+    <!-- DOGS -->
+    <img src="dog1.png" class="dog dog1">
+    <img src="dog2.png" class="dog dog2">
+    <img src="dog3.png" class="dog dog3">
+    <img src="dog4.png" class="dog dog4">
+
+    <div class="paper">
+      <h1>HAPPY BIRTHDAY ADELA!!</h1>
+
+      <p>
+        I miss you and am thinking about you extra today!! I'm reminded of all the light you effortlessly carry with you, and how much kindness and empathy you give so freely! Your smile warms my heart and is the type of smile that makes everyone around you feel so safe and happy just by being around you!! I miss your hugs too :( I cannot wait to see you again! to sing lots and talk the day away :) I hope this year brings you the same warmth and care that you give to everyone around you!! and i hope you never forget how capable and strong you are!
+        <br><br>
+        I love you! <br>
+        - Zora
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    function openCard() {
+      document.getElementById("envelope").style.display = "none";
+      document.querySelector(".open-btn").style.display = "none";
+      document.getElementById("scene").style.display = "block";
+      makeConfetti();
+    }
+
+    function makeConfetti() {
+      const colors = ["#ffb6c1", "#ffd700", "#f7a8b8", "#ffffff", "#d69b72"];
+
+      for (let i = 0; i < 140; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 0.8 + "s";
+        confetti.style.width = Math.random() * 8 + 6 + "px";
+        confetti.style.height = Math.random() * 8 + 6 + "px";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+  </script>
+
+</body>
+</html>
